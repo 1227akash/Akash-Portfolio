@@ -4,4 +4,7 @@ const portfolioSites = [
   { title: "Bloom Valley", description: "Interactive garden · WebGL", url: "https://1227akash.github.io/The-garden/", image: "flowers.webp", effect: "garden", color: "#49204f" },
   { title: "My Portfolio", description: "Photography · Code · Stories", url: "https://1227akash.github.io/My-Portfolio/", image: "portfolio.webp", effect: "portfolio", color: "#671719" },
   { title: "Dream House", description: "Architecture · Luxury homes", url: "https://dream-house-three-fawn.vercel.app/", image: "https://dream-house-three-fawn.vercel.app/frames/frame_000300.jpg", effect: "estate", color: "#37432e" },
+  { title:"Ideas in Motion", description:"Flying · Interactive portfolio", embed:"flying", image:"embedded/flying.webp", effect:"flying", color:"#224955" },
+  { title:"Akash Tiwari", description:"Bots · Interactive portfolio", embed:"bots", image:"embedded/bots.webp", effect:"bots", color:"#292630" },
+  { title:"Behind the Glass", description:"An interactive study", embed:"glass", image:"embedded/glass.jpg", effect:"glass", color:"#384349" },
 ];
