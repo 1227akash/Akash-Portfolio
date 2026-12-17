@@ -1,5 +1,5 @@
-// To add a website, copy a row and change the title, description and URL.
+// Copy a row for each new project. Use a portrait image and omit effect for a regular cover.
 const portfolioSites = [
-  { title: "My Trip Album", description: "Travel journal · Eight destinations", url: "https://1227akash.github.io/My-trip-album/" },
-  { title: "Bloom Valley", description: "Interactive garden · WebGL required", url: "https://1227akash.github.io/The-garden/" },
+  { title: "My Trip Album", description: "Travel journal · 8 destinations", url: "https://1227akash.github.io/My-trip-album/", image: "mussoorie.jpg", effect: "mountain", color: "#113f52" },
+  { title: "Bloom Valley", description: "Interactive garden · WebGL", url: "https://1227akash.github.io/The-garden/", image: "flowers.webp", effect: "garden", color: "#49204f" },
 ];

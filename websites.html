@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Websites — Akash</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#243042;background:linear-gradient(125deg,#f5f8ff,#e1e6ed 53%,#c7cddb);font:16px Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:absolute;top:0;left:0;width:100%;padding:clamp(16px,4vw,46px);display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+header a{display:flex;align-items:center;gap:10px;min-height:44px;pointer-events:auto;font-size:15px}
+header a span{font-size:23px;transition:transform .25s}
+header a:hover span{transform:translateX(-4px)}
+h1{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+main{--w:min(340px,74vw,max(255px,48svh));--gap:clamp(18px,2vw,30px);display:flex;align-items:center;gap:var(--gap);min-height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:110px max(24px,calc(50% - var(--w) - var(--gap)/2)) 100px}
+main::-webkit-scrollbar{display:none}
+article{flex:0 0 var(--w);aspect-ratio:292/406;scroll-snap-align:center;animation:float 5s ease-in-out infinite}
+article:nth-child(even){animation-delay:-2.5s}
+.card{display:block;position:relative;height:100%;border-radius:24px;isolation:isolate;background:var(--tone);color:white;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 32px 45px -16px color-mix(in srgb,var(--tone) 65%,transparent)}
+.cover,.photo,.veil{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.cover{isolation:isolate}
+.photo{border-radius:0;background:var(--cover) center/cover;transition:scale .8s}
+.mountain .photo,.garden .photo{inset:-22%;transform:rotate(-90deg)}
+.garden .photo{background-image:url(mussoorie.jpg);filter:blur(7px) hue-rotate(67deg);opacity:.65}
+.garden .cover{background:linear-gradient(#ffb48c,#fbcddc 30%,#672956 66%)}
+.garden .cover:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 20% 22%,#fffacf,#ffc28955 24%,transparent 53%),linear-gradient(#f4b2ab77,transparent 45%,#571e4c)}
+.flower{position:absolute;background-image:var(--cover);background-repeat:no-repeat;z-index:2;transform-origin:bottom;animation:sway 6s ease-in-out infinite alternate}
+.veil{background:linear-gradient(transparent 31%,color-mix(in srgb,var(--tone) 18%,transparent) 45%,var(--tone) 82%);box-shadow:inset 0 0 12px #ffffff40,inset 0 0 0 1px #ffffff47}
+.copy{position:absolute;inset:auto 7% 5%;text-shadow:0 1px 6px #0005}
+h2{margin:0;font-size:clamp(23px,3vw,29px);letter-spacing:-.045em}
+p{font-size:14px;color:#fffD;margin:7px 0 9%}
+.visit{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:49px;border-radius:10px;background:#08051b40;box-shadow:inset 0 1px #ffffff12;transition:background .3s}
+.visit:after{content:"";width:9px;height:9px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+.card:focus-visible{outline:3px solid #39567f;outline-offset:6px;transform:translateY(-26px)}
+@media(hover:hover){
+.card:hover{transform:translateY(-34px);box-shadow:0 53px 55px -22px color-mix(in srgb,var(--tone) 70%,transparent)}
+.card:hover .photo{scale:1.055}
+.card:hover .visit{background:#08051b66}}
+.card:active{transform:scale(.97)}
+@keyframes float{0%,100%{transform:translateY(7px)}50%{transform:translateY(-8px)}}
+@keyframes sway{to{rotate:4deg}}
+@media(max-width:740px){
+main{padding-inline:calc((100% - var(--w))/2)}
+}
+@media(max-height:580px){main{--w:245px;padding-block:98px 72px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card:hover,.card:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<header><a href="./"><span aria-hidden="true">←</span> Back</a><h1>My Websites</h1></header>
+<main></main>
+<template>
+<article>
+<a class="card" target="_blank" rel="noopener noreferrer">
+  <div class="cover" aria-hidden="true"><div class="photo"></div></div>
+  <div class="veil"></div>
+  <div class="copy"><h2></h2><p></p><div class="visit">Explore Now</div></div>
+</a>
+</article>
+</template>
+<script src="websites.js"></script>
+<script>
+// Flower cutouts in Bloom Valley's original 2048 x 1536 garden texture.
+function garden(cover) {
+  const sprites = [[1282,0,366,560],[359,606,379,480],[744,606,334,470],[1654,0,351,560],[0,606,353,560]];
+  const plants = [[0,-12,27,43,3],[1,63,24,46,3],[4,14,20,40,2],[2,40,26,37,2],[3,77,10,27,1],[0,27,9,51,0],[1,-14,33,54,0],[2,53,30,50,0],[0,72,40,46,2],[4,0,45,48,2]];
+  plants.forEach(([id,left,top,size,blur],i)=>{
+    const [x,y,w,h]=sprites[id];
+    const plant=document.createElement('i');
+    plant.className='flower';
+    Object.assign(plant.style,{left:left+'%',top:top+'%',width:size+'%',aspectRatio:w+'/'+h,
+      backgroundSize:2048/w*100+'% '+1536/h*100+'%',backgroundPosition:x/(2048-w)*100+'% '+y/(1536-h)*100+'%',
+      filter:'blur('+blur+'px)',animationDelay:-i*.65+'s'});
+    cover.append(plant);
+  });
+}
+for(const site of portfolioSites){
+  const row=document.querySelector('template').content.cloneNode(true);
+  const link=row.querySelector('a');
+  link.href=site.url;
+  link.style.setProperty('--tone',site.color || '#243042');
+  link.style.setProperty('--cover','url("'+site.image+'")');
+  if(site.effect) link.classList.add(site.effect);
+  if(site.effect==='garden') garden(link.querySelector('.cover'));
+  link.querySelector('h2').textContent=site.title;
+  link.querySelector('p').textContent=site.description;
+  document.querySelector('main').append(row);
+}
+</script>
+</body>
+</html>
