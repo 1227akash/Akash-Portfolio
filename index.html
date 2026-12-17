@@ -57,6 +57,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offs
 }
 @media (prefers-reduced-motion:reduce){.loader span{animation:none}}
 .credit{position:absolute;bottom:calc(12*var(--u));left:50%;transform:translateX(-50%);font-size:clamp(10px,calc(12*var(--u)),14px);white-space:nowrap;color:var(--cream);font-family:Manrope,system-ui,sans-serif}
+
+#valley.fallback{background:radial-gradient(ellipse at bottom,#784260,#282340 60%,#11121b)}
+.go{min-width:46px;min-height:46px}
+.go svg{min-width:20px;min-height:20px}
+#sites{margin:auto;width:min(540px,92vw);max-height:86dvh;padding:0;border:1px solid #fff3;border-radius:28px;color:var(--cream);background:#181622e8;box-shadow:0 25px 100px #10041666;overscroll-behavior:contain}
+#sites::backdrop{background:#100d2166;backdrop-filter:blur(12px)}
+.site-panel{padding:clamp(20px,5vw,36px)}
+.site-top,#sites a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site-top{margin-bottom:28px}
+#sites h2{font:400 clamp(32px,8vw,48px)/1.2 Antonio,sans-serif}
+#sites button,#sites a::after{display:grid;place-items:center;border:1px solid #fff5;border-radius:50%;width:44px;height:44px;flex:none;font:24px system-ui;transition:background .25s,color .25s}
+#sites a{border-top:1px solid #fff3;padding:20px 4px;font-size:clamp(18px,4vw,23px);overflow-wrap:anywhere}
+#sites small{display:block;color:#d4ccdb;font-size:13px;margin-top:5px}
+#sites a::after{content:"↗";font-size:20px}
+#sites button:hover,#sites a:is(:hover,:focus-visible)::after{background:var(--cream);color:#201929}
+@media(prefers-reduced-motion:no-preference){
+  #sites[open]{animation:sites-in .4s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sites-in{from{opacity:0;transform:translateY(20px) scale(.97)}}
+}
 </style>
 </head>
 <body>
@@ -68,7 +87,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offs
   <section class="hero">
     <h1>Beyond Imagination.</h1>
     
-    <a class="go" href="#" id="go" aria-label="Plan your visit"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <button class="go" type="button" id="go" aria-label="Open my websites" aria-haspopup="dialog" aria-controls="sites"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
   </section>
   <div class="corner"><span>Scroll to wander</span><i></i>
     <button class="sound" id="sound" aria-pressed="false" aria-label="Ambient sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg></button>
@@ -597,5 +616,47 @@ go.addEventListener('pointerleave',()=>valley.stopHoverTransition());
   }
   requestAnimationFrame(frame);
 })();
-</script></body>
+</script><dialog id="sites" aria-labelledby="site-title">
+  <div class="site-panel">
+    <div class="site-top">
+      <h2 id="site-title">My Websites</h2>
+      <button type="button" aria-label="Close websites" autofocus>×</button>
+    </div>
+    <nav aria-label="My websites"></nav>
+  </div>
+</dialog>
+<script src="./websites.js"></script>
+<script>
+(() => {
+  const trigger = document.getElementById('go');
+  const dialog = document.getElementById('sites');
+  for (const site of portfolioSites) {
+    const link = document.createElement('a');
+    link.href = site.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const title = document.createElement('span');
+    title.textContent = site.title;
+    const detail = document.createElement('small');
+    detail.textContent = site.description;
+    title.append(detail);
+    link.append(title);
+    dialog.querySelector('nav').append(link);
+  }
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  // Keep navigation reachable if WebGL cannot start.
+  setTimeout(() => {
+    if (!document.getElementById('ui').classList.contains('on')) {
+      document.getElementById('valley').classList.add('fallback');
+      document.getElementById('loader').classList.add('gone');
+      document.getElementById('ui').classList.add('on');
+    }
+  }, 9000);
+})();
+</script>
+</body>
 </html>
