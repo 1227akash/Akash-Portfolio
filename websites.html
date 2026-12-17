@@ -13,15 +13,18 @@ header a{display:flex;align-items:center;gap:10px;min-height:44px;pointer-events
 header a span{font-size:23px;transition:transform .25s}
 header a:hover span{transform:translateX(-4px)}
 h1{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
-main{--w:min(340px,74vw,max(255px,48svh));--gap:clamp(18px,2vw,30px);display:flex;align-items:center;gap:var(--gap);min-height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:110px max(24px,calc(50% - var(--w) - var(--gap)/2)) 100px}
+main{--w:min(340px,29vw,max(255px,48svh));--gap:clamp(18px,2vw,30px);display:flex;align-items:center;gap:var(--gap);min-height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:110px max(24px,calc(50% - 1.5 * var(--w) - var(--gap))) 100px}
 main::-webkit-scrollbar{display:none}
 article{flex:0 0 var(--w);aspect-ratio:292/406;scroll-snap-align:center;animation:float 5s ease-in-out infinite}
 article:nth-child(even){animation-delay:-2.5s}
-.card{display:block;position:relative;height:100%;border-radius:24px;isolation:isolate;background:var(--tone);color:white;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 32px 45px -16px color-mix(in srgb,var(--tone) 65%,transparent)}
+.card{display:block;position:relative;height:100%;border-radius:24px;isolation:isolate;background:var(--tone);color:white;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 32px 45px -16px color-mix(in srgb,var(--tone) 65%,transparent)}
 .cover,.photo,.veil{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .cover{isolation:isolate}
 .photo{border-radius:0;background:var(--cover) center/cover;transition:scale .8s}
 .mountain .photo,.garden .photo{inset:-22%;transform:rotate(-90deg)}
+.portfolio .photo{bottom:29%;background-position:52% center}
+.portfolio .cover{background:#8c1314}
+article:nth-child(3n){animation-delay:-1.25s}
 .garden .photo{background-image:url(mussoorie.jpg);filter:blur(7px) hue-rotate(67deg);opacity:.65}
 .garden .cover{background:linear-gradient(#ffb48c,#fbcddc 30%,#672956 66%)}
 .garden .cover:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 20% 22%,#fffacf,#ffc28955 24%,transparent 53%),linear-gradient(#f4b2ab77,transparent 45%,#571e4c)}
@@ -34,14 +37,14 @@ p{font-size:14px;color:#fffD;margin:7px 0 9%}
 .visit:after{content:"";width:9px;height:9px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
 .card:focus-visible{outline:3px solid #39567f;outline-offset:6px;transform:translateY(-26px)}
 @media(hover:hover){
-.card:hover{transform:translateY(-34px);box-shadow:0 53px 55px -22px color-mix(in srgb,var(--tone) 70%,transparent)}
+.card:hover{transform:translateY(-34px)}
 .card:hover .photo{scale:1.055}
 .card:hover .visit{background:#08051b66}}
 .card:active{transform:scale(.97)}
 @keyframes float{0%,100%{transform:translateY(7px)}50%{transform:translateY(-8px)}}
 @keyframes sway{to{rotate:4deg}}
-@media(max-width:740px){
-main{padding-inline:calc((100% - var(--w))/2)}
+@media(max-width:900px){
+main{--w:min(340px,74vw,max(255px,48svh));padding-inline:calc((100% - var(--w))/2)}
 }
 @media(max-height:580px){main{--w:245px;padding-block:98px 72px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card:hover,.card:focus-visible{transform:none}}
@@ -59,7 +62,7 @@ main{padding-inline:calc((100% - var(--w))/2)}
 </a>
 </article>
 </template>
-<script src="websites.js?v=gallery2"></script>
+<script src="websites.js?v=gallery3"></script>
 <script>
 // Flower cutouts in Bloom Valley's original 2048 x 1536 garden texture.
 function garden(cover) {
