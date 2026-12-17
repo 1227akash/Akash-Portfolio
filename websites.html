@@ -13,7 +13,7 @@ header a{display:flex;align-items:center;gap:10px;min-height:44px;pointer-events
 header a span{font-size:23px;transition:transform .25s}
 header a:hover span{transform:translateX(-4px)}
 h1{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
-main{--w:min(340px,29vw,max(255px,48svh));--gap:clamp(18px,2vw,30px);display:flex;align-items:center;gap:var(--gap);min-height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:110px max(24px,calc(50% - 1.5 * var(--w) - var(--gap))) 100px}
+main{--w:min(320px,22vw,max(255px,48svh));--gap:clamp(18px,2vw,30px);display:flex;align-items:center;gap:var(--gap);min-height:100svh;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:110px max(24px,calc(50% - 2 * var(--w) - 1.5 * var(--gap))) 100px}
 main::-webkit-scrollbar{display:none}
 article{flex:0 0 var(--w);aspect-ratio:292/406;scroll-snap-align:center;animation:float 5s ease-in-out infinite}
 article:nth-child(even){animation-delay:-2.5s}
@@ -22,6 +22,9 @@ article:nth-child(even){animation-delay:-2.5s}
 .cover{isolation:isolate}
 .photo{border-radius:0;background:var(--cover) center/cover;transition:scale .8s}
 .mountain .photo,.garden .photo{inset:-22%;transform:rotate(-90deg)}
+.estate .photo{background-position:54% center}
+.estate .cover{background:linear-gradient(#d8bb91,#36452d)}
+article:nth-child(4n){animation-delay:-3.75s}
 .portfolio .photo{bottom:29%;background-position:52% center}
 .portfolio .cover{background:#8c1314}
 article:nth-child(3n){animation-delay:-1.25s}
@@ -43,10 +46,10 @@ p{font-size:14px;color:#fffD;margin:7px 0 9%}
 .card:active{transform:scale(.97)}
 @keyframes float{0%,100%{transform:translateY(7px)}50%{transform:translateY(-8px)}}
 @keyframes sway{to{rotate:4deg}}
-@media(max-width:900px){
+@media(max-width:1040px){
 main{--w:min(340px,74vw,max(255px,48svh));padding-inline:calc((100% - var(--w))/2)}
 }
-@media(max-height:580px){main{--w:245px;padding-block:98px 72px}}
+@media(max-height:580px){main{--w:min(245px,74vw);padding-block:98px 72px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card:hover,.card:focus-visible{transform:none}}
 </style>
 </head>
@@ -62,7 +65,7 @@ main{--w:min(340px,74vw,max(255px,48svh));padding-inline:calc((100% - var(--w))/
 </a>
 </article>
 </template>
-<script src="websites.js?v=gallery3"></script>
+<script src="websites.js?v=gallery4"></script>
 <script>
 // Flower cutouts in Bloom Valley's original 2048 x 1536 garden texture.
 function garden(cover) {

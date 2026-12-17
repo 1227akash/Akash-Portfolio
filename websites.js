@@ -3,4 +3,5 @@ const portfolioSites = [
   { title: "My Trip Album", description: "Travel journal · 8 destinations", url: "https://1227akash.github.io/My-trip-album/", image: "mussoorie.jpg", effect: "mountain", color: "#113f52" },
   { title: "Bloom Valley", description: "Interactive garden · WebGL", url: "https://1227akash.github.io/The-garden/", image: "flowers.webp", effect: "garden", color: "#49204f" },
   { title: "My Portfolio", description: "Photography · Code · Stories", url: "https://1227akash.github.io/My-Portfolio/", image: "portfolio.webp", effect: "portfolio", color: "#671719" },
+  { title: "Dream House", description: "Architecture · Luxury homes", url: "https://dream-house-three-fawn.vercel.app/", image: "https://dream-house-three-fawn.vercel.app/frames/frame_000300.jpg", effect: "estate", color: "#37432e" },
 ];
