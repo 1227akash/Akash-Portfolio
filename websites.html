@@ -88,6 +88,18 @@ article{position:relative}
 .controls button:not(:disabled):hover{background:#fff}
 @media(prefers-reduced-motion:reduce){.card{transition:none;rotate:none}}
 </style>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.arrival body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;background:radial-gradient(ellipse at 50% 62%,white,#eff3f8 65%,#e1e6ed);animation:clearMist .85s ease-out both}
+.arrival .card{animation:surface .85s cubic-bezier(.17,.7,.27,1) backwards}
+.arrival article:nth-child(2) .card{animation-delay:.085s}
+.arrival article:nth-child(3) .card{animation-delay:.17s}
+.arrival article:nth-child(4) .card{animation-delay:.255s}
+@keyframes clearMist{to{opacity:0;visibility:hidden}}
+@keyframes surface{from{opacity:0;translate:0 48px;scale:.94}to{opacity:1;translate:0;scale:1}}
+}
+</style>
+<script>if(location.search==='?v=valley')document.documentElement.classList.add('arrival')</script>
 </head>
 <body>
 <header><a href="./"><span aria-hidden="true">←</span> Back</a><h1>My Websites</h1></header>
