@@ -105,7 +105,7 @@ article{position:relative}
 </a>
 </article>
 </template>
-<script src="websites.js?v=gallery8"></script>
+<script src="websites.js?v=gallery9"></script>
 <script>
 // Flower cutouts in Bloom Valley's original 2048 x 1536 garden texture.
 function garden(cover) {
@@ -257,7 +257,7 @@ async function openProject(site){
 document.querySelector('#close').onclick=()=>viewer.close();
 viewer.addEventListener('close',cleanup);
 async function loadProject(key,signal){
-  const response=await fetch('embedded/'+key+'.json?v=8',{signal});
+  const response=await fetch('embedded/'+key+'.json?v=9',{signal});
   if(!response.ok)throw Error('Missing project');
   return (await response.json()).html;
 }

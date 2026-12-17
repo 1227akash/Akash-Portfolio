@@ -7,5 +7,5 @@ const portfolioSites = [
   { title:"Ideas in Motion", description:"Flying · Interactive portfolio", embed:"flying", image:"embedded/flying.webp", effect:"flying", color:"#224955" },
   { title:"Akash Tiwari", description:"Bots · Interactive portfolio", embed:"bots", image:"embedded/bots.webp", effect:"bots", color:"#292630" },
   { title:"Behind the Glass", description:"An interactive study", embed:"glass", image:"embedded/glass.jpg", effect:"glass", color:"#384349" },
-  { title:"Interactive Light", description:"Motorcycle · Studio lighting", embed:"light", image:"embedded/light.webp", effect:"light", color:"#502d1d" },
+  { title:"Interactive Light", description:"Motorcycle · Studio lighting", embed:"light", image:"embedded/light.webp?v=9", effect:"light", color:"#502d1d" },
 ];
