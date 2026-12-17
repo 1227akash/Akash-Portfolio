@@ -5,18 +5,22 @@
 <meta name="description" content="Explore Akash Tiwari’s websites, interactive experiments and visual stories.">
 <script>
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const probe=document.createElement('canvas');
-  const context=probe.getContext('webgl2')||probe.getContext('webgl');
-  if(context){
-    context.getExtension('WEBGL_lose_context')?.loseContext();
-    const flowers=document.createElement('link');
-    flowers.rel='preload';flowers.as='script';flowers.href='valley-3d.js';
-    flowers.fetchPriority='high';document.head.append(flowers);
-    document.addEventListener('DOMContentLoaded',()=>{
-      const script=document.createElement('script');
-      script.src=flowers.href;document.body.append(script);
-    },{once:true});
-  }
+  // Keep GPU setup out of the first paint and reuse the renderer canvas.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const canvas=document.createElement('canvas');
+    const options={alpha:true,antialias:innerWidth>=600&&innerHeight>=600};
+    if(!(canvas.getContext('webgl2',options)||canvas.getContext('webgl',options)))return;
+    window.flowerCanvas=canvas;
+    for(const src of ["flowers-763d8ded5.png","flowers-e0e27f508.png"]){
+      const link=document.createElement('link');
+      link.rel='preload';link.as='image';link.crossOrigin='anonymous';link.href=src;
+      document.head.append(link);
+    }
+    const script=document.createElement('script');
+    script.src='valley-3d.js?v=flowers13';
+    script.fetchPriority='high';
+    document.head.append(script);
+  }));
 }
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,15 +33,13 @@ body{background:#172d32;color:#fff8e9;font:500 14px Manrope,system-ui,sans-serif
 a,button{color:inherit;text-decoration:none}
 button{border:none;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:6px}
-#scene,#valley,.js-canvas-container,#petals,.grade,.mist,.rays,.wash{position:fixed;inset:0;pointer-events:none}
+#scene,#valley,.js-canvas-container,#petals,.grade,.mist,.wash{position:fixed;inset:0;pointer-events:none}
 #scene{transform-origin:50% 62%}
 #valley{background:radial-gradient(ellipse at bottom,#784260,#282340 60%,#11121b)}
 .js-canvas-container canvas{display:block;width:100%!important;height:100%!important;transform:scaleY(-1)}
 .lil-gui{display:none!important}
 .ready3d #valley{pointer-events:auto}
 h1 span{margin-right:.09em}
-.rays{display:none}
-.ready3d .rays{display:block;background:repeating-conic-gradient(from 200deg at 87% 11%,#ffd09b00 0deg,#ffdfa423 5deg,#ffe3ad00 8deg,#ffdfac00 14deg);mask-image:radial-gradient(ellipse 65% 71% at 87% 11%,black,transparent);animation:shine 11s ease-in-out infinite alternate}
 .mist{inset:30% -30% 10%;background:radial-gradient(ellipse 29% 12% at 68% 47%,#fff2d947,transparent),radial-gradient(ellipse 26% 13% at 43% 60%,#c1dbed36,transparent),radial-gradient(ellipse 22% 11% at 23% 40%,#fff6ee30,transparent);animation:drift 28s ease-in-out infinite alternate}
 .grade{background:linear-gradient(#0c151b40,transparent 20%,#08172238 45%,#02161940 65%,#08111694),radial-gradient(ellipse 56% 37% at 50% 48%,#09141b47,transparent)}
 #petals{width:100%;height:100%;opacity:.76}
@@ -70,8 +72,7 @@ svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-linecap:round;st
 .flock path:nth-child(2){animation-delay:-.6s}.flock path:last-child{animation-delay:-1s}
 @keyframes fly{from{transform:translate(-110px,4vh)}to{transform:translate(103vw,-9vh)}}
 @keyframes wing{to{transform:scaleY(-.64)}}
-@keyframes reveal{from{opacity:0;filter:blur(9px);transform:translateY(18px)}to{opacity:1;filter:blur(0);transform:none}}
-@keyframes shine{from{opacity:.3}to{opacity:.95}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(10%)}}
 @keyframes dive{to{transform:scale(1.53)}}
 @media(max-aspect-ratio: 1/1){
@@ -83,7 +84,7 @@ h1 span{margin-right:0}h1 em{display:block}.logo,.credit{left:6%}.corner{right:6
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flock{display:none}}
 </style></head>
 <body>
-<div id="scene" aria-hidden="true"><div id="valley"><div class="js-canvas-container"></div></div><div class="rays"></div><div class="mist"></div><div class="grade"></div>
+<div id="scene" aria-hidden="true"><div id="valley"><div class="js-canvas-container"></div></div><div class="mist"></div><div class="grade"></div>
 <svg class="flock" viewBox="0 0 96 44"><path d="M4 21Q11 19 14 26Q18 19 26 21"/><path d="M37 10Q45 8 49 15Q53 8 61 10"/><path d="M62 31Q67 30 71 35Q75 30 80 31"/></svg></div>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div class="ui on" id="ui">
@@ -124,7 +125,7 @@ h1 span{margin-right:0}h1 em{display:block}.logo,.credit{left:6%}.corner{right:6
     p.gx = 0; p.gy = 0; return p;
   }
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 1.35); W = innerWidth; H = innerHeight;
+    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 1.35, Math.sqrt(2100000 / (W * H)));
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = N(); while (P.length < n) P.push(make({}, false)); P.length = n;
   }
