@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="flowers.webp" alt="Bloom Valley — floral artwork from the portfolio collection" width="100%">
-
 # आकाश — Beyond Imagination
 
 **AKASH TIWARI · CREATIVE WEB PORTFOLIO**
