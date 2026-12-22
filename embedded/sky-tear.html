@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cDhLHZWwlZdzmXzZ8Lco49C/rCMIhg8fEn/ev6zhxww='; style-src 'unsafe-inline'; img-src data: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5WKeHyhcKLAk6a+sg4l0r6N72J336jUdJaC46VJUOfU='; style-src 'unsafe-inline'; img-src data: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Sky Tear by Akash — an interactive torn-paper concept for Halden CRM.">
 <title>Halden — All-in-One CRM for Sales Teams</title>
@@ -278,7 +278,17 @@ function backup(cv,o){
  for(const key of ['top','bot','hand']){
    if(!o[key])continue;
    const img=new Image();
-   img.onload=()=>{sources[key]=img;paint()};
+   img.onload=()=>{
+     if(key==='hand'){
+       const hand=document.createElement('canvas');hand.width=hand.height=720;
+       const h=hand.getContext('2d');h.drawImage(img,0,0,720,720);
+       const fade=h.createRadialGradient(730,-12,120,730,-12,355);
+       fade.addColorStop(0,'transparent');fade.addColorStop(.46,'#0004');fade.addColorStop(1,'black');
+       h.globalCompositeOperation='destination-in';h.fillStyle=fade;h.fillRect(0,0,720,720);
+       sources[key]=hand;
+     }else sources[key]=img;
+     paint()
+   };
    img.src=o[key];
  }
  function cover(g,img){
@@ -321,8 +331,8 @@ function backup(cv,o){
    const t=RM?1:Math.min(1,(now-start)/1600);
    ctx.drawImage(paper,0,0);ctx.save();ctx.beginPath();
    function hole(x,y,r){
-     for(let i=0;i<=64;i++){
-       const a=i*Math.PI/32,s=r*(1+.06*Math.sin(13*a)+.045*Math.cos(21*a));
+     for(let i=0;i<=192;i++){
+       const a=i*Math.PI/96,s=r*(1+.06*Math.sin(13*a)+.035*Math.cos(21*a)+.011*Math.sin(53*a)+.007*Math.cos(77*a));
        ctx[i?'lineTo':'moveTo'](x+s*Math.cos(a),y+s*Math.sin(a))
      }ctx.closePath()
    }
@@ -335,7 +345,7 @@ function backup(cv,o){
    else {ctx.moveTo(W,0);ctx.lineTo(W,H);for(let i=100;i>=0;i--)ctx.lineTo(W*(1-.4*t)+H*(.055*Math.sin(i*.09)+.02*Math.sin(i*4)),H*i/100);ctx.closePath()}
    points=points.filter(q=>now-q.birth<2700);
    for(const q of points){const a=(now-q.birth)/2700;hole(q.x*W,q.y*H,H*.13*Math.min(1,a*18)*(1-a*a))}
-   ctx.strokeStyle='#fffaf0';ctx.lineWidth=H*.018;ctx.stroke();ctx.clip();
+   ctx.strokeStyle='#fffaf0';ctx.lineWidth=H*.014;ctx.stroke();ctx.clip();ctx.shadowColor='#20100090';ctx.shadowBlur=H*.016;
    if(o.hand&&!sources.bot)ctx.drawImage(poster,poster.naturalWidth*.36,poster.naturalHeight*.28,poster.naturalWidth*.26,poster.naturalHeight*.33,0,0,W,H);
    else ctx.drawImage(under,0,0);
    ctx.restore();
