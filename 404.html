@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Page not found | Akash Tiwari</title>
+<link rel="icon" href="/Akash-Portfolio/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf2ff;color:#172540;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.page{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 26%,#fff5,transparent 50%),linear-gradient(#579ed5,#98ccef 32%,#e7f0fd 71%,#f4f8ff)}
+header{display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,3.5vh,42px) 5vw 0}
+a{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:650;transition:transform .28s,box-shadow .28s}
+.brand{color:white;font-size:clamp(20px,2vw,30px);letter-spacing:-.055em;text-shadow:0 2px 8px #15447730}
+.pill{border-radius:16px;border:1px solid white;background:linear-gradient(#fff,#f5f9ff);box-shadow:0 2px 1px #7392b9,0 8px 20px #335b8c22;padding:12px 19px;font-size:15px}
+.pill:hover{transform:translateY(-4px);box-shadow:0 2px 1px #7392b9,0 14px 28px #335b8c33}
+.pill:active{transform:translateY(1px)}
+a:focus-visible{outline:3px solid #15437a;outline-offset:5px}
+main{text-align:center;padding:0 0 5vh;min-height:calc(100svh - 90px);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.scene{width:min(94vw,132vh,1500px);aspect-ratio:2.15;position:relative;margin:1vh auto 0}
+.number{position:absolute;inset:5% 0 auto;width:100%;height:84%;transform:translate(var(--x,0),var(--y,0));transition:transform .6s ease-out;filter:drop-shadow(0 8px 12px #4580ba14);animation:appear .9s both}
+.friend{position:absolute;left:50%;height:100%;aspect-ratio:2/3;bottom:0;translate:-50% 0;animation:arrive 1s cubic-bezier(.2,.8,.27,1) both}
+.float{height:100%;animation:float 4.7s ease-in-out infinite;position:relative;user-select:none}
+img,.face{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.face{opacity:0}
+.ready .face{opacity:1}
+.iris{transform:translate(var(--eyeX,0),var(--eyeY,0));transition:transform .21s ease-out}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.shadow{position:absolute;bottom:-1%;width:34%;height:7%;left:33%;background:radial-gradient(ellipse,#254a7966,transparent 70%);filter:blur(4px);animation:shadow 4.7s ease-in-out infinite}
+.copy{position:relative;animation:appear .8s .25s both;padding:0 12px}
+h1{font-size:clamp(28px,min(4.4vw,6.1vh),72px);line-height:1.1;letter-spacing:-.055em;margin:clamp(11px,2vh,26px) 0 0;font-weight:750}
+p{font-size:clamp(16px,2.3vh,24px);margin:10px auto clamp(20px,3vh,38px);color:#51647e;line-height:1.4;letter-spacing:-.018em}
+.home{font-size:clamp(16px,2.2vh,22px);padding:14px 24px;letter-spacing:-.025em}
+.home svg{transition:transform .3s}
+.home:hover svg{transform:translateX(-5px)}
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cloud{position:absolute;width:55%;height:36%;filter:blur(9px);animation:drift 28s ease-in-out infinite alternate}
+.cloud i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 55% 30%,#fff 5%,#eff8ff 50%,#d5eafa00 72%)}
+.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#e7f0fd 73%,#f4f8ff)}
+.spark{position:absolute;background:white;border-radius:50%;box-shadow:0 0 10px white;animation:rise 10s linear infinite}
+@keyframes appear{from{opacity:0;translate:0 16px}}
+@keyframes arrive{from{opacity:0;transform:translateY(-18%)}65%{transform:translateY(1%)}85%{transform:translateY(-2%)}}
+@keyframes float{50%{transform:translateY(-2.7%) rotate(1.4deg)}}
+@keyframes shadow{50%{opacity:.55;transform:scale(.83)}}
+@keyframes drift{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+@keyframes blink{0%,40%,43%,100%{transform:scaleY(1)}41.5%{transform:scaleY(.05)}}
+@keyframes rise{0%,100%{opacity:0}40%{opacity:.8}100%{transform:translate(34px,-25vh)}}
+@media(max-aspect-ratio:4/5){
+.scene{width:98vw;aspect-ratio:1.76;margin-top:0}
+.number{height:77%;top:11%}
+.cloud{width:100%}
+main{padding-bottom:8vh}
+h1{font-size:7.5vw;margin-top:26px}
+header .pill{font-size:14px;padding:10px 15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+header{padding-top:10px}
+.scene{width:min(66vw,108vh);margin-top:-4vh}
+main{padding-bottom:16px;min-height:calc(100svh - 58px)}
+h1{font-size:26px;margin-top:6px}
+p{margin:4px 0 10px;font-size:15px}
+.pill{padding:8px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="sky" aria-hidden="true"></div>
+<header>
+<a class="brand" href="/Akash-Portfolio/">Akash Tiwari</a>
+<a class="pill" href="/Akash-Portfolio/websites.html">Projects <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</header>
+<main>
+<div class="scene" role="img" aria-label="404 — Page not found">
+<svg class="number" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f7faff" stop-opacity=".67"/></linearGradient>
+<path id="four" d="M139 0H225L91 259H189V151H266V259H300V329H266V400H189V329H9V270Z"/>
+</defs>
+<g fill="url(#ice)"><use href="#four"/><path fill-rule="evenodd" d="M500 0a160 200 0 1 1 0 400 160 200 0 1 1 0-400M500 74a78 126 0 1 0 0 252 78 126 0 1 0 0-252"/><use href="#four" x="691"/></g>
+</svg>
+<div class="shadow"></div>
+<div class="friend"><div class="float">
+<img src="/Akash-Portfolio/lost.webp" alt="" width="800" height="1200" fetchpriority="high">
+<svg class="face" viewBox="0 0 1024 1536" aria-hidden="true">
+<defs>
+<radialGradient id="white" cx=".61" cy=".42" r=".65"><stop stop-color="white"/><stop offset=".62" stop-color="#f3f3f9"/><stop offset=".88" stop-color="#c0c6da"/><stop offset="1" stop-color="#78869d"/></radialGradient>
+<g id="pupil"><circle r="36" fill="#171522"/><circle r="30" fill="#100f13"/><circle cx="13" cy="-15" r="6" fill="white"/><circle cx="4" cy="-22" r="2" fill="#fff9"/></g>
+</defs>
+<g fill="#1475b2"><ellipse cx="430" cy="493" rx="86" ry="98" transform="rotate(28 430 493)"/><ellipse cx="639" cy="477" rx="86" ry="99" transform="rotate(-28 639 477)"/></g>
+<g class="eye" fill="url(#white)">
+<ellipse cx="430" cy="493" rx="84" ry="97" transform="rotate(28 430 493)"/>
+<ellipse cx="639" cy="477" rx="84" ry="98" transform="rotate(-28 639 477)"/>
+<g class="iris"><use href="#pupil" x="447" y="477"/><use href="#pupil" x="622" y="461"/></g>
+</g>
+</svg>
+</div></div>
+</div>
+<div class="copy">
+<h1>Oops, I think we’re lost</h1>
+<p>Let’s get you back somewhere familiar.</p>
+<a class="pill home" href="/Akash-Portfolio/"><svg width="25" height="25" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="13" r="12"/><path d="M19 13H7m5-5-5 5 5 5"/></svg>Back to Home</a>
+</div>
+</main>
+</div>
+<script>
+const sky = document.querySelector('.sky');
+const scene = document.querySelector('.scene');
+const img = scene.querySelector('img');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function showEyes() {
+  if (img.naturalWidth) img.parentElement.classList.add('ready');
+}
+img.addEventListener('load', showEyes);
+showEyes();
+for (const [x,y,opacity,delay] of [[-19,43,.73,-6],[14,38,.42,-20],[58,43,.62,-12],[81,33,.45,-27]]) {
+  const cloud = document.createElement('div');
+  cloud.className = 'cloud';
+  cloud.style.cssText = 'left:'+x+'%;top:'+y+'%;opacity:'+opacity+';animation-delay:'+delay+'s';
+  for(let i=0;i<12;i++){
+    const puff = document.createElement('i');
+    puff.style.cssText = 'left:'+i*7+'%;top:'+(18+Math.cos(i*1.4)*13)+'%;width:'+(21+i%4*3)+'%';
+    cloud.append(puff);
+  }
+  sky.append(cloud);
+}
+for(let i=0;i<24;i++){
+  const star = document.createElement('i');
+  star.className = 'spark';
+  star.style.cssText = 'left:'+Math.random()*100+'%;top:'+Math.random()*86+'%;width:'+(2+i%4)+'px;aspect-ratio:1;animation-delay:-'+Math.random()*10+'s';
+  sky.append(star);
+}
+function look(x,y){
+  scene.style.setProperty('--eyeX',x*27+'px');
+  scene.style.setProperty('--eyeY',y*32+'px');
+  scene.style.setProperty('--x',x*-9+'px');
+  scene.style.setProperty('--y',y*-6+'px');
+}
+function track(e){
+  if(motion.matches) return;
+  const rect = scene.getBoundingClientRect();
+  const dx = e.clientX - innerWidth/2;
+  const dy = e.clientY - rect.top - rect.height*.31;
+  const distance = Math.hypot(dx,dy,80);
+  look(dx/distance,dy/distance);
+}
+window.addEventListener('pointermove',track,{passive:true});
+window.addEventListener('pointerdown',track,{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>look(0,0));
+motion.addEventListener('change',()=>look(0,0));
+</script>
+</body>
+</html>
