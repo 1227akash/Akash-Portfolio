@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#243042;background:linear-gradient(125deg,#f5f8ff,#e1e6ed 53%,#c7cddb);font:16px Arial,sans-serif}
+body{margin:0;color:#fff;isolation:isolate;background:linear-gradient(#243657,#ac7991 36%,#1c304e 70%,#121d36);font:16px Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 header{position:absolute;top:0;left:0;width:100%;padding:clamp(16px,4vw,46px);display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
 header a{display:flex;align-items:center;gap:10px;min-height:44px;pointer-events:auto;font-size:15px}
@@ -108,8 +108,32 @@ article{position:relative}
 }
 </style>
 <script>if(location.search==='?v=valley2')document.documentElement.classList.add('arrival')</script>
+<link rel="preload" as="image" href="gallery-dusk.webp">
+<style>
+.landscape{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.lake{position:absolute;inset:-2.5% -4%;background:url(gallery-dusk.webp) center 22%/cover no-repeat;transform:translate(calc(var(--pan,2%) + var(--dx,0px)),var(--dy,0px));transition:transform .75s cubic-bezier(.2,.65,.25,1)}
+.landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(#07133180,transparent 22%,#14152b13 45%,#12173126 70%,#07122b9c),radial-gradient(ellipse,#20244700 45%,#0e153137)}
+.haze{position:absolute;inset:49% -25% 15%;background:radial-gradient(ellipse 27% 20% at 23% 54%,#f1dfff4d,transparent),radial-gradient(ellipse 36% 15% at 81% 47%,#afccff55,transparent);animation:haze 20s ease-in-out infinite alternate}
+@keyframes haze{from{transform:translateX(-8%)}to{transform:translate(8%,-4%)}}
+.glint{position:absolute;border-radius:50%;background:#fff6d7;width:3px;height:3px;box-shadow:0 0 6px 1px #ffdaa0aa;opacity:0;animation:glimmer 7s ease-in-out infinite}
+@keyframes glimmer{0%,100%{opacity:0}45%{opacity:.92}100%{transform:translate(18px,-42px)}}
+.meteor{position:absolute;left:65%;top:3%;width:clamp(75px,9vw,180px);height:1px;background:linear-gradient(90deg,white,transparent);rotate:-22deg;opacity:0;animation:shoot 15s 2s infinite}
+@keyframes shoot{0%{opacity:0}2%{opacity:.92}9%,100%{opacity:0;transform:translateX(-30vw)}}
+header,.controls{color:white;text-shadow:0 1px 8px #081630}
+header a{font-weight:600}
+.controls button{background:#14203c77;color:white;border-color:#ffffff80;box-shadow:0 4px 18px #08142f40}
+.controls button:not(:disabled):hover{color:#13223b}
+.controls:before{background:#ffffff4d}
+.controls:after{background:linear-gradient(90deg,#ffd1ab,white);box-shadow:0 0 9px #ffcead80}
+.controls output{font-weight:600}
+@media(max-aspect-ratio:1/1){.lake{background-position:93% center}}
+@media(min-aspect-ratio:2/1){.lake{background-size:100% 100%}}
+@media(prefers-reduced-motion:reduce){.lake{transform:none}}
+body:has(#viewer[open]) .landscape *{animation-play-state:paused}
+</style>
 </head>
 <body>
+<div class="landscape" aria-hidden="true"><div class="lake"></div><div class="haze"></div><div class="meteor"></div></div>
 <header><a href="./?v=valley2"><span aria-hidden="true">←</span> Back</a><h1>My Websites</h1></header>
 <main aria-label="Website gallery"></main>
 <nav class="controls" aria-label="Gallery controls">
@@ -167,8 +191,23 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const controls=document.querySelector('.controls');
 let target=0,limit=0,step=1,raf=0,settle=0,previous=0,time=0,visibleCount=1;
 const clamp=x=>Math.max(0,Math.min(limit,x));
+const lake=document.querySelector('.lake');
+const landscape=lake.parentElement;
+for(let i=0;i<32;i++){
+  const point=document.createElement('i');
+  point.className='glint';
+  const y=i%2?5+Math.random()*23:78+Math.random()*22;
+  point.style.cssText='left:'+Math.random()*100+'%;top:'+y+'%;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(5+Math.random()*6)+'s';
+  landscape.append(point);
+}
+window.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse'||document.querySelector('#viewer').open)return;
+  lake.style.setProperty('--dx',((.5-e.clientX/innerWidth)*.022*innerWidth)+'px');
+  lake.style.setProperty('--dy',((.5-e.clientY/innerHeight)*.025*innerHeight)+'px');
+},{passive:true});
 function update(){
   const x=rail.scrollLeft;
+  lake.style.setProperty("--pan",limit?(2-4*clamp(x)/limit)+"%":"0%");
   const index=Math.round(x/step);
   const first=Math.min(cards.length-visibleCount,index);
   const value=(visibleCount>1?(first+1)+'–'+(first+visibleCount):String(first+1))+' / '+cards.length;
