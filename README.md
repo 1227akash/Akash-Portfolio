@@ -34,6 +34,7 @@ An interactive collection of websites, visual experiments and digital experience
 | Cluley Mint Tin | Animated product showcase | [Visit ↗](https://1227akash.github.io/Cluley-Mint-Tin/) |
 | Halden Peaks | Alpine residences and 48-floor tour | [Visit ↗](https://1227akash.github.io/Akash-Portfolio/embedded/halden-peaks.html) |
 | Noir Fudge House | Scroll-driven dessert showcase | [Visit ↗](https://1227akash.github.io/noir-fudge-house/) |
+| Sky Tear | Interactive paper and WebGL · Halden CRM | [Visit ↗](https://1227akash.github.io/Akash-Portfolio/embedded/sky-tear.html) |
 | Dream House | Luxury architecture | [Visit ↗](https://dream-house-three-fawn.vercel.app/) |
 | Ideas in Motion | Flying interactive portfolio | [Gallery ↗](https://1227akash.github.io/Akash-Portfolio/websites.html) |
 | Akash Tiwari | Interactive bots portfolio | [Gallery ↗](https://1227akash.github.io/Akash-Portfolio/websites.html) |
