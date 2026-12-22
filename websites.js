@@ -7,7 +7,7 @@ const portfolioSites = [
   { title: "Cluley Mint Tin", description: "Sugar-free mints · Five flavours", url: "https://1227akash.github.io/Cluley-Mint-Tin/", image: "cluley-cover.webp", effect: "cluley", color: "#65132f" },
   { title: "Halden Peaks", description: "Alpine residences · 48-floor tour", url: "embedded/halden-peaks.html", image: "halden-cover.webp", color: "#142748" },
   { title: "Noir Fudge House", description: "Midnight fudge · Scroll story", url: "https://1227akash.github.io/noir-fudge-house/", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80", color: "#461922" },
-  { title: "Sky Tear", description: "Halden CRM · Interactive paper", url: "embedded/sky-tear.html", image: "embedded/sky-tear.webp", effect: "skytear", color: "#164f98" },
+  { title: "Sky Tear", description: "Halden CRM · Interactive paper", url: "https://1227akash.github.io/Sky-Tear/", image: "embedded/sky-tear.webp", effect: "skytear", color: "#164f98" },
   { title: "Dream House", description: "Architecture · Luxury homes", url: "https://dream-house-three-fawn.vercel.app/", image: "https://dream-house-three-fawn.vercel.app/frames/frame_000300.jpg", effect: "estate", color: "#37432e" },
   { title:"Ideas in Motion", description:"Flying · Interactive portfolio", embed:"flying", image:"embedded/flying.webp", effect:"flying", color:"#224955" },
   { title:"Akash Tiwari", description:"Bots · Interactive portfolio", embed:"bots", image:"embedded/bots.webp", effect:"bots", color:"#292630" },

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uL9MVEfS0DFpo6NnJ9+UP0d4gCvzgp3RwUK2BSZYTMY='; style-src 'unsafe-inline'; img-src data: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cDhLHZWwlZdzmXzZ8Lco49C/rCMIhg8fEn/ev6zhxww='; style-src 'unsafe-inline'; img-src data: https://images.higgs.ai https://d8j0ntlcm91z4.cloudfront.net; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Sky Tear by Akash — an interactive torn-paper concept for Halden CRM.">
 <title>Halden — All-in-One CRM for Sales Teams</title>
@@ -274,6 +274,18 @@ function backup(cv,o){
  const paper=document.createElement('canvas'),p=paper.getContext('2d');
  const under=document.createElement('canvas'),b=under.getContext('2d');
  let W,H,start,raf,visible=false,points=[];
+ const sources={};
+ for(const key of ['top','bot','hand']){
+   if(!o[key])continue;
+   const img=new Image();
+   img.onload=()=>{sources[key]=img;paint()};
+   img.src=o[key];
+ }
+ function cover(g,img){
+   const scale=Math.max(W/img.naturalWidth,H/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   g.drawImage(img,(W-w)/2,(H-h)/2,w,h)
+ }
  function paint(){
    const r=c.getBoundingClientRect(),d=Math.min(1.4,devicePixelRatio,1500/r.width);
    W=Math.round(r.width*d);H=Math.round(r.height*d);
@@ -290,9 +302,11 @@ function backup(cv,o){
      fade.addColorStop(0,'#1784da00');fade.addColorStop(1,'#1784da');
      p.fillStyle=fade;p.fillRect(strip*.5,0,strip*.51,H);p.restore()
    }
-   if(o.hand){
+   if(sources.top)cover(p,sources.top);
+   if(sources.bot)cover(b,sources.bot);
+   else if(o.hand){
      b.drawImage(poster,w*.36,h*.28,w*.26,h*.33,0,0,W,H);
-     const size=Math.min(H*.68,W*.84*h/w);
+     const size=Math.max(H,W*h/w);
      b.drawImage(poster,(W-size*w/h)/2,H*.52-size/2,size*w/h,size);
    }else{
      const night=b.createLinearGradient(0,0,0,H);night.addColorStop(0,'#060a22');night.addColorStop(1,'#344579');
@@ -312,11 +326,24 @@ function backup(cv,o){
        ctx[i?'lineTo':'moveTo'](x+s*Math.cos(a),y+s*Math.sin(a))
      }ctx.closePath()
    }
-   if(o.hand)hole(W*.5,H*.52,Math.min(H*.4,W*.51)*(1-(1-t)**4));
+   const ease=1-(1-t)**4;
+   if(o.hand&&!sources.bot){
+     if(t>=1)ctx.drawImage(under,0,0);
+     else{ctx.save();hole(W*.5,H*.52,Math.hypot(W,H)*.62*ease);ctx.clip();ctx.drawImage(under,0,0);ctx.restore()}
+     ctx.beginPath();ctx.strokeStyle='#fffaf0';
+   }else if(o.hand)hole(W*.5,H*.53,Math.min(H*.25,W*.37)*ease);
    else {ctx.moveTo(W,0);ctx.lineTo(W,H);for(let i=100;i>=0;i--)ctx.lineTo(W*(1-.4*t)+H*(.055*Math.sin(i*.09)+.02*Math.sin(i*4)),H*i/100);ctx.closePath()}
    points=points.filter(q=>now-q.birth<2700);
    for(const q of points){const a=(now-q.birth)/2700;hole(q.x*W,q.y*H,H*.13*Math.min(1,a*18)*(1-a*a))}
-   ctx.strokeStyle='#fffaf0';ctx.lineWidth=H*.018;ctx.stroke();ctx.clip();ctx.drawImage(under,0,0);ctx.restore();
+   ctx.strokeStyle='#fffaf0';ctx.lineWidth=H*.018;ctx.stroke();ctx.clip();
+   if(o.hand&&!sources.bot)ctx.drawImage(poster,poster.naturalWidth*.36,poster.naturalHeight*.28,poster.naturalWidth*.26,poster.naturalHeight*.33,0,0,W,H);
+   else ctx.drawImage(under,0,0);
+   ctx.restore();
+   if(o.hand&&sources.bot&&sources.hand){
+     ctx.globalAlpha=Math.max(0,Math.min(1,(ease-.55)/.45));
+     ctx.drawImage(sources.hand,W*.5-H*.205,H*.445,H*.5,H*.5);
+     ctx.globalAlpha=1;
+   }
    if(t<1||points.length)wake()
  }
  function wake(){if(visible&&!raf)raf=requestAnimationFrame(draw)}
