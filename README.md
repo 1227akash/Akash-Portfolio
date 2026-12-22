@@ -28,6 +28,7 @@ An interactive collection of websites, visual experiments and digital experience
 | Project | Experience | Explore |
 | :--- | :--- | :--- |
 | My Portfolio | Photography, code and stories | [Visit ↗](https://1227akash.github.io/My-Portfolio/) |
+| Dot | Android voice and screen assistant | [Visit ↗](https://1227akash.github.io/Dot-The-Assistant/) |
 | My Trip Album | Travel journal across eight destinations | [Visit ↗](https://1227akash.github.io/My-trip-album/) |
 | Bloom Valley | Interactive WebGL garden | [Visit ↗](https://1227akash.github.io/The-garden/) |
 | Drako Flame | Interactive 3D dragon | [Visit ↗](https://1227akash.github.io/Drako-Flame-Portfolio/) |

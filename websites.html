@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projects | Akash Tiwari Portfolio</title>
-<meta name="description" content="Explore thirteen creative website projects by Akash Tiwari, including interactive gardens, travel journals and 3D experiences.">
+<meta name="description" content="Explore fourteen creative website projects by Akash Tiwari, including interactive gardens, travel journals and 3D experiences.">
 <link rel="canonical" href="https://1227akash.github.io/Akash-Portfolio/websites.html">
 <meta name="robots" content="index,follow">
 <style>
@@ -50,6 +50,14 @@ article:nth-child(even){animation-delay:-2.5s}
 .cover{isolation:isolate}
 .photo{border-radius:0;background:var(--cover) center/cover;transition:scale .8s}
 .mountain .photo,.garden .photo{inset:-22%;transform:rotate(-90deg)}
+.card.dot{--light:#378dff}
+.dot .photo{bottom:30%;background-position:78% center}
+.dot .photo::before{content:"";position:absolute;inset:10% 27% auto;aspect-ratio:1;background:url("embedded/dot-logo.png") center/contain no-repeat;filter:drop-shadow(0 8px 19px #458aff99)}
+.dot .veil{background:linear-gradient(transparent 42%,#07174380 54%,#071743 70%)}
+@media(prefers-reduced-motion:no-preference){
+  .dot .photo::before{animation:dotDrift 5s ease-in-out infinite}
+  @keyframes dotDrift{50%{transform:translateY(6%) rotate(5deg)}}
+}
 .drako .cover{background:radial-gradient(ellipse at 50% 46%,#ffda82 15%,#ff7531 45%,#a31813 69%,#500b10 95%)}
 .drako .photo{background-size:76% auto;background-position:center 10%;background-repeat:no-repeat}
 .drako .veil{background:linear-gradient(transparent 48%,#500b1033 60%,#500b10 82%)}
@@ -152,7 +160,7 @@ article{position:relative}
 </a>
 </article>
 </template>
-<script src="websites.js?v=gallery15"></script>
+<script src="websites.js?v=gallery16"></script>
 <script>
 // Flower cutouts in Bloom Valley's original 2048 x 1536 garden texture.
 function garden(cover) {

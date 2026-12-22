@@ -1,6 +1,7 @@
 // Copy a row for each new project. Use a portrait image and omit effect for a regular cover.
 const portfolioSites = [
   { title: "My Portfolio", description: "Photography · Code · Stories", url: "https://1227akash.github.io/My-Portfolio/", image: "portfolio.webp", effect: "portfolio", color: "#671719" },
+  { title: "Dot", description: "Android · Voice assistant", url: "https://1227akash.github.io/Dot-The-Assistant/", image: "embedded/dot-wave.webp", effect: "dot", color: "#071743" },
   { title: "My Trip Album", description: "Travel journal · 8 destinations", url: "https://1227akash.github.io/My-trip-album/", image: "mussoorie.jpg", effect: "mountain", color: "#113f52" },
   { title: "Bloom Valley", description: "Interactive garden · WebGL", url: "https://1227akash.github.io/The-garden/", image: "flowers.webp", effect: "garden", color: "#49204f" },
   { title: "Drako Flame", description: "3D creator · Interactive dragon", url: "https://1227akash.github.io/Drako-Flame-Portfolio/", image: "https://1227akash.github.io/Drako-Flame-Portfolio/assets/dragon.webp", effect: "drako", color: "#500b10" },
